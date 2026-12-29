@@ -69,4 +69,4 @@ npm run dev
 
 건물 모양을 고치면 조명을 다시 계산해야 합니다: `tools/bake-all.sh 128 176 orsay` (리눅스나 맥, gcc 필요. 얼룩을 지우는 [Open Image Denoise](https://github.com/RenderKit/oidn/releases)를 `tools/oidn`에 풀어 둡니다).
 
-글꼴: Pretendard, Hahmlet (SIL Open Font License 1.1). 3D: three.js (MIT).
+글꼴: Pretendard, Hahmlet (SIL Open Font License 1.1). 3D: three.js (MIT). 라이선스 전문은 `public/fonts`와 `public/vendor`에 있습니다.
