@@ -49,5 +49,5 @@ export default function (k) {
   });
   k.nav = new SpiralNav({ P, Ri, Ro, A0, turns, open, pw, B, hole: 1.33, desk: { a0: 20 * D, a1: 62 * D, r: 6.5 } }); k.spiral = { P, Ri, Ro, A0, turns, open };
   k.footprint = Kit.ring(0, 0, 13.6, 13.6, 72); k.spawn = { x: 1.2, z: 6.3, yaw: 0.12, pitch: 0.14 }; k.probe = { x: 0, z: 4 }; k.shot = { p: [5.6, 7.3, 5.6], t: [-4.6, 5.5, -6], fov: 66 };
-  const tp = pt(Ri - 0.02, 118 * D, 0); k.title = { x: tp[0], z: tp[2], ry: Math.atan2(-tp[0], -tp[2]), y: 1.62, w: 2.2, h: 1.35, ink: '#2b2620' }; k.hang = { area: 1.55, maxW: 2.7, maxH: 2.3, gap: [0.6, 3.4], frame: 'thin', light: 0.97, pool: 0.04 };
+  const tp = pt(Ri - 0.02, 118 * D, 0); k.title = { x: tp[0], z: tp[2], ry: Math.atan2(-tp[0], -tp[2]), y: 1.5, w: 2.8, h: 1.45, curve: Ri - 0.05, ink: '#2b2620' }; k.hang = { area: 1.55, maxW: 2.7, maxH: 2.3, gap: [0.6, 3.4], frame: 'thin', light: 0.97, pool: 0.04 };
 }
