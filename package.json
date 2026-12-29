@@ -1,0 +1,20 @@
+{
+  "name": "geolda",
+  "version": "0.1.0",
+  "description": "핀터레스트 보드를 3D 미술관에 거는 웹 서비스",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply geolda --local && wrangler dev",
+    "setup": "node scripts/setup.mjs",
+    "deploy": "node tools/headers.mjs && wrangler deploy",
+    "test": "node --test test/pinterest.test.mjs test/headers.test.mjs test/lang.test.mjs test/museums.test.mjs test/api.test.mjs",
+    "weekly": "node scripts/weekly.mjs",
+    "preview": "node tools/preview.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "three": "^0.180.0",
+    "wrangler": "^4.177.0"
+  },
+  "private": true,
+  "type": "module"
+}

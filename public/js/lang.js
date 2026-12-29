@@ -1,0 +1,2 @@
+// 글이 그려지기 전에 언어를 정한다. ?lang=en 또는 ?lang=ko로 열면 그 언어를 기억한다.
+(function () { var d = document.documentElement, l = null, q = /[?&]lang=(ko|en)\b/.exec(location.search); try { if (q) localStorage.setItem('geolda:lang', '"' + q[1] + '"'); l = q ? q[1] : JSON.parse(localStorage.getItem('geolda:lang')); } catch (e) { l = q && q[1]; } if (l !== 'ko' && l !== 'en') l = /^ko\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ko' : 'en'; d.lang = l; if (l === 'en') d.className += ' wait'; })();

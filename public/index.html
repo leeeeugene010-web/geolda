@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>걸다: 핀터레스트 보드를 미술관에</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="핀터레스트 공개 보드 주소를 붙여 넣으면 핀이 3D 미술관 벽에 걸려요. 평면도에서 배치를 바꾸고 친구를 초대하세요.">
+<meta property="og:site_name" content="걸다"><meta property="og:type" content="website">
+<meta property="og:title" content="걸다: 핀터레스트 보드를 미술관에"><meta property="og:description" content="보드 주소만 붙여 넣으면 핀이 3D 미술관 벽에 걸려요."><meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c9d5bf">
+<script src="js/lang.js"></script><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#url" data-t>본문으로 건너뛰기</a>
+<div id="home">
+  <header class="h-top">
+    <span class="mark" role="img" aria-label="걸다" data-t-label><svg viewBox="0 0 92 62" aria-hidden="true"><path class="mk-wire" d="M8 31 46 7 84 31"/><circle class="mk-nail" cx="46" cy="6" r="3.6"/><text x="46" y="55" text-anchor="middle" data-t>걸다</text></svg></span>
+    <nav><button type="button" data-act="mine" id="b-mine" hidden data-t>내 전시</button><button type="button" data-act="feedback" class="live" data-t>의견 보내기</button><span class="lang" role="group" aria-label="언어" data-t-label><button type="button" data-act="lang" data-lang="ko" lang="ko">한국어</button><button type="button" data-act="lang" data-lang="en" lang="en">English</button></span></nav>
+  </header>
+  <main class="wall">
+    <section class="intro">
+      <h1 data-t>핀터레스트 보드를 미술관에 걸어요</h1>
+      <form id="f-board" class="label form live" novalidate>
+        <label for="url" data-t>핀터레스트 공개 보드 주소</label>
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://kr.pinterest.com/이름/보드/" data-t-ph aria-describedby="url-note">
+        <p id="url-note" class="note" data-t>최근 핀 50개까지 걸려요. 비밀 보드는 불러올 수 없어요.</p>
+        <button class="pri" type="submit"><span class="t" data-t>벽에 걸기</span></button>
+        <p class="pick"></p>
+      </form>
+      <form id="f-files" class="label form demo" novalidate>
+        <p class="lead" data-t>미리보기라서 핀터레스트 주소는 아직 받을 수 없어요. 대신 저장해 둔 사진을 걸어 볼 수 있어요.</p>
+        <input id="files" type="file" accept="image/*" multiple class="vh"><button class="pri" type="button" data-act="files"><span class="t" data-t>내 사진 걸기</span></button>
+        <p class="pick"></p>
+      </form>
+      <button type="button" class="txt" data-act="sample" data-t>예시 그림으로 둘러보기</button>
+    </section>
+    <section class="hang" id="hang" aria-label="미술관 고르기" data-t-label></section>
+  </main>
+  <footer class="floor"><p data-t>전시실은 각 미술관에서 영감을 받아 새로 만든 공간이에요. 실제 미술관이나 핀터레스트와는 관계가 없어요.</p></footer>
+</div>
+
+<div id="room" hidden>
+  <canvas id="view" tabindex="0" aria-label="3D 전시실. W A S D나 방향키로 걷고, 아래의 이전 작품과 다음 작품 단추로 차례대로 볼 수 있어요." data-t-label></canvas>
+  <div id="load" role="status"><div class="ld-in label"><p class="ld-t"></p><p class="ld-m"></p><div class="ld-bar"><i></i></div></div></div>
+  <header class="r-top">
+    <button type="button" class="label mark-b" data-act="home" aria-label="첫 화면으로" data-t-label><svg viewBox="0 0 92 62" aria-hidden="true"><path class="mk-wire" d="M8 31 46 7 84 31"/><circle class="mk-nail" cx="46" cy="6" r="3.6"/><text x="46" y="55" text-anchor="middle" data-t>걸다</text></svg></button>
+    <div class="label ttl"><button type="button" class="own" data-act="rename" id="b-ttl"></button><span class="guest" id="s-ttl"></span><small id="s-sub"></small></div>
+    <nav class="acts" aria-label="전시 메뉴" data-t-label><button type="button" class="label own" data-act="arrange" data-t>배치 바꾸기</button><button type="button" class="label own" data-act="museum" data-t>미술관 바꾸기</button><button type="button" class="label" data-act="list" data-t>목록</button><button type="button" class="label" data-act="more" aria-label="더 보기" data-t-label><svg viewBox="0 0 20 20" width="18" aria-hidden="true"><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="16" cy="10" r="1.7"/></svg></button><button type="button" class="pri own" data-act="invite" data-t>친구 초대</button></nav>
+  </header>
+  <p id="hint" class="label" hidden></p>
+  <button type="button" id="mini" class="label" aria-label="지도. 누른 자리로 바로 가요." data-t-label></button>
+  <div class="tour label" role="group" aria-label="작품 넘기기" data-t-label><button type="button" data-act="prev" aria-label="이전 작품" data-t-label><svg viewBox="0 0 20 20" width="18" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button><button type="button" data-act="tour" id="b-tour" data-t>자동 관람</button><button type="button" data-act="next" aria-label="다음 작품" data-t-label><svg viewBox="0 0 20 20" width="18" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button></div>
+  <aside id="cap" class="label" aria-live="polite" hidden></aside>
+  <section id="arr" hidden aria-label="배치 바꾸기" data-t-label data-keys="off"></section>
+</div>
+<div id="dialogs"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">이 서비스는 자바스크립트가 켜져 있어야 볼 수 있어요.</p></noscript>
+</body>
+</html>

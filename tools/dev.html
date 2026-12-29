@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>dev</title><style>html,body{margin:0;height:100%}canvas{width:100vw;height:100vh;display:block}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script><canvas id="c" tabindex="0"></canvas>
+<script type="module">
+import { Viewer } from '/js/viewer.js'; import { autoHang } from '/js/layout.js'; import { buildMuseum } from '/js/museums/index.js';
+const q = new URLSearchParams(location.search), works = (await (await fetch('/sample/board.json')).json()).slice(0, +(q.get('n') || 99));
+const V = (window.V = new Viewer(document.getElementById('c'), { manual: true, mirror: q.get('mirror') !== '0', post: q.get('post') !== '0', imgUrl: (w) => '/' + w.src })); V.ratio = +(q.get('pr') || 1); V.clock = [10, 9];
+const kit = await buildMuseum(q.get('m')), layout = autoHang(kit.runs, works, kit.hang); await V.open(q.get('m'), works, layout, { title: '겨울에 모은 장면들', curator: '유탐구', intro: '눈이 오던 날부터 하나씩 저장한 그림을 벽에 걸었습니다. 천천히 걸으며 봐 주세요.' });
+while (!V.works.ready) await new Promise((r) => setTimeout(r, 50));
+window.shot = (v) => { if (v === 'shot') { V.free = V.kit.shot; V.fov = V.kit.shot.fov; } else { V.free = null; V.fov = v.fov; if (v.p) V.free = v; else V.place(v); } V.resize(true); V.render(); return V.r.info.render.calls; }; window.READY = true;
+</script>

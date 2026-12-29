@@ -1,0 +1,24 @@
+/*
+  content-security-policy: default-src 'self'; script-src 'self' 'sha256-6p13ug9Y/2TWPZMF0aIT0xv2TqxNkp62hhuZFDN2uAM='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://i.pinimg.com; connect-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  x-content-type-options: nosniff
+  referrer-policy: strict-origin-when-cross-origin
+  permissions-policy: camera=(), microphone=(), geolocation=()
+
+/fonts/*
+  cache-control: public, max-age=31536000, immutable
+
+/vendor/*
+  cache-control: public, max-age=31536000, immutable
+
+/tex/*
+  cache-control: public, max-age=604800
+
+/stills/*
+  cache-control: public, max-age=604800
+
+/museums/*
+  cache-control: public, max-age=3600
+
+/bridge
+  ! content-security-policy
+  content-security-policy: default-src 'none'; script-src 'self' https://widgets.pinterest.com; frame-ancestors 'self'
