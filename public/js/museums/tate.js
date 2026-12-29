@@ -56,5 +56,5 @@ export default function (k) {
   for (let i = 1; i < nb; i++) { const z1 = Z - i * 6 - 0.5, z0 = Z - (i + 1) * 6 + 0.5, br = i === 3; run(-1, i - 1, z0 + (i === nb - 1 ? 0.3 : 0), z1, br ? 3.75 : 5.7, br ? 1.95 : 2.75); if (i === 4) continue; run(1, i - 1, z0 + (i === nb - 1 ? 0.3 : 0), i === 5 ? -4.9 : z1, br ? 3.75 : 5.7, br ? 1.95 : 2.75); }
   k.sortRuns((r) => { const q = r.at(r.L / 2); return r.name === '북쪽 끝 벽' ? 999 : Math.round((Z - q.z) / 6) * 2 + (q.x > 0 ? 1 : 0); });
   k.footprint = Kit.rect(-W - 0.7, -Z - 0.7, W + 0.7, Z + 0.7); k.spawn = { x: 0, z: 22.6, yaw: 0, pitch: 0.03 }; k.shot = { p: [-1.6, 3.5, 23.6], t: [0.5, 5.6, -8], fov: 62 }; k.probe = { x: 0, z: 9, y: 4 };
-  k.title = { x: -3.3, z: 16.6, fy: gy(0, 16.6) - 0.1, ry: 0.32, w: 2.4, h: 3, stand: true, bg: '#1d1f21', ink: '#f2f1ed' }; k.seg(-4.44, 16.22, -2.16, 16.98, true); k.hang = { area: 4.6, maxW: 4.4, maxH: 4.4, gap: [0.4, 2.4], frame: 'none', light: 0.95, pool: 0.05, rows: 2 };
+  k.title = { x: 3.3, z: 16.6, fy: gy(0, 16.6) - 0.1, ry: -0.32, w: 2.4, h: 3, stand: true, bg: '#1d1f21', ink: '#f2f1ed' }; k.seg(2.16, 16.22, 4.44, 16.98, true); k.hang = { area: 4.6, maxW: 4.4, maxH: 4.4, gap: [0.4, 2.4], frame: 'none', light: 0.95, pool: 0.05, rows: 2 };
 }
