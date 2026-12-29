@@ -4,7 +4,7 @@ export const MUSEUM_IDS = ['louvre', 'guggenheim', 'orsay', 'orangerie', 'moma',
 export const NAMES = { louvre: '루브르', guggenheim: '구겐하임', orsay: '오르세', orangerie: '오랑주리', moma: '모마', tate: '테이트 모던', dia: '디아 비컨', mmca: '국립현대미술관 서울', kanazawa: '가나자와 21세기 미술관', chichu: '지추 미술관' };
 export const NAMES_EN = { louvre: 'Louvre', guggenheim: 'Guggenheim', orsay: 'Musée d’Orsay', orangerie: 'Orangerie', moma: 'MoMA', tate: 'Tate Modern', dia: 'Dia Beacon', mmca: 'MMCA Seoul', kanazawa: '21st Century Museum', chichu: 'Chichu' };
 const FRAMES = new Set(['none', 'thin', 'oak', 'white', 'gilt']), SRC = /^[0-9a-f]{2}\/[0-9a-f]{2}\/[0-9a-f]{2}\/[0-9a-f]{32}\.(jpg|jpeg|png|webp|gif)$/i;
-export const text = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, n);
+export const text = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u200b\u200c\u200e\u200f\u202a-\u202e]/g, '').trim().slice(0, n).replace(/[\ud800-\udbff]$/, '');
 const num = (v, a, b) => (Number.isFinite(v) && v >= a && v <= b ? Math.round(v * 1000) / 1000 : null), bad = (m) => Object.assign(new Error(m), { code: 'bad_request' });
 export function cleanExhibition(b) {
   if (!b || typeof b !== 'object') throw bad('body'); if (!MUSEUM_IDS.includes(b.museum)) throw bad('museum'); if (!Array.isArray(b.works) || !b.works.length || b.works.length > 50) throw bad('works'); const ids = new Set();

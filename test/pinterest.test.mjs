@@ -13,4 +13,12 @@ test('핀을 정리한다: 그림 주소, 글, 중복, 영상', () => {
   assert.equal(d.works.length, 1); assert.equal(d.skipped, 3); assert.deepEqual(d.works[0], { id: 'p11', src: H, w: 564, h: 845, title: '첫 핀', note: '', color: '#aabbcc', link: 'https://www.pinterest.com/pin/11/' }); assert.equal(d.board.name, 'A & B'); assert.equal(d.board.total, 120); assert.equal(d.board.by, '민지');
   assert.equal(imagePath('https://i.pinimg.com/originals/../x'), null);
 });
+test('진짜 보드에서 본 글: 숫자로 적힌 글자를 풀고, 긴 설명을 버리지 않는다', () => {
+  const one = (description, more = {}) => normalizePins({ pins: [{ id: '1', description, images: { '564x': { url: 'https://i.pinimg.com/564x/' + H, width: 5, height: 5 } }, ...more }] }, 'u', 's').works[0], is = (d, title, note, more) => { const w = one(d, more); assert.deepEqual([w.title, w.note], [title, note], d); };
+  is('women&#8217;s fashion &#9986;&#65039; &#x1F4CC; &amp; more', 'women’s fashion ✂️ 📌 & more', ''); is(' ', '', ''); is('&#0;&#55357;&#9999999;끝', '끝', '');
+  is('Aha moment 3214: Your afternoon hike in the woods could last the whole weekend.', 'Aha moment 3214: Your afternoon hike in the woods could…', '…last the whole weekend.');
+  is('Say hello to the new following tab! The new following tab is a place focused entirely on people.', 'Say hello to the new following tab!', 'The new following tab is a place focused entirely on people.');
+  is('볕이 잘 드는 거실을 모았습니다. 창가에 낮은 의자를 두고 벽에는 큰 그림 한 점만 걸어 보려고 해요. 색은 두 가지만 써요.', '볕이 잘 드는 거실을 모았습니다.', '창가에 낮은 의자를 두고 벽에는 큰 그림 한 점만 걸어 보려고 해요. 색은 두 가지만 써요.');
+  is('설명은 따로 있어요', '제목', '설명은 따로 있어요', { title: '제목' }); const long = one('가'.repeat(57) + '😀' + '나'.repeat(900)); assert.equal(long.title, '가'.repeat(57) + '…'); assert.ok(long.note.startsWith('…😀나') && long.note.length <= 300 && long.note.endsWith('…'));
+});
 test('RSS도 읽는다', () => { const x = parseRss(`<rss><channel><title>겨울 &amp; 봄</title><item><title>핀 하나</title><link>https://www.pinterest.com/pin/77/</link><description>&lt;a href="/pin/77/"&gt;&lt;img src="https://i.pinimg.com/236x/${H}"&gt;&lt;/a&gt;설명</description></item></channel></rss>`), d = normalizePins(x, 'u', 's'); assert.equal(d.works[0].src, H); assert.equal(d.works[0].title, '핀 하나'); assert.equal(d.board.name, '겨울 & 봄'); });
