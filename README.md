@@ -5,10 +5,18 @@
 
 전시실에서는 `W` `A` `S` `D`로 걷고, 마우스로 끌어서 둘러보고, 왼쪽 아래 지도를 누르면 그 자리로 바로 갑니다. 휴대폰에서는 바닥을 누르면 걸어가고 지도를 누르면 바로 갑니다.
 
-## 인터넷에 올리기 (처음 한 번)
+**주소: https://geolda.misulgwan.workers.dev**
+
+## 고친 뒤 올리기
+
+이 저장소는 Cloudflare에 연결되어 있습니다. `main`에 올리면(push) 1분쯤 뒤 서비스가 저절로 바뀝니다.
+잘 올라갔는지는 Cloudflare 화면의 Workers & Pages → geolda → Deployments에서 봅니다. 잘못 올렸으면 같은 곳에서 이전 버전으로 되돌릴 수 있습니다.
+
+`migrations`에 파일을 더했을 때만, 올리기 전에 `npx wrangler login`과 `npx wrangler d1 migrations apply geolda --remote`를 먼저 실행하세요. 표는 저절로 바뀌지 않습니다.
+
+## 다른 Cloudflare 계정에 새로 올리기
 
 준비물은 [Node.js](https://nodejs.org) 22 이상과 무료 [Cloudflare](https://dash.cloudflare.com/sign-up) 계정입니다.
-이 폴더에서 터미널을 열고 한 줄씩 실행하세요.
 
 ```
 npm install
@@ -17,8 +25,7 @@ npm run setup
 npm run deploy
 ```
 
-마지막에 `https://geolda.<내 계정>.workers.dev` 같은 주소가 나옵니다. 그 주소가 서비스입니다.
-고친 뒤 다시 올릴 때는 `npm run deploy`만 실행하면 됩니다.
+마지막에 나오는 `workers.dev` 주소가 서비스입니다.
 
 ## 내 컴퓨터에서 먼저 열어 보기
 
@@ -29,13 +36,13 @@ npm run dev
 
 화면에 나온 `http://localhost:8787`을 엽니다.
 
-## 올린 뒤 가장 먼저 할 일
+## 알림 받기
 
-1. 내 공개 보드 주소를 넣어 핀이 걸리는지 확인합니다.
-   핀터레스트가 서버 접속을 막으면 방문자의 브라우저에서 한 번 더 시도합니다. 둘 다 안 되면 "핀터레스트가 지금 응답하지 않아요"가 나옵니다.
-2. 의견, 신고, 오류를 바로 받으려면 슬랙이나 디스코드의 웹훅 주소를 등록합니다: `npx wrangler secret put ALERT_WEBHOOK`
+의견, 신고, 오류를 바로 받으려면 슬랙이나 디스코드의 웹훅 주소를 등록합니다: `npx wrangler secret put ALERT_WEBHOOK`
 
 ## 운영
+
+아래 명령은 이 폴더에서 `npm install`과 `npx wrangler login`을 한 번 한 뒤에 씁니다.
 
 | 하고 싶은 일 | 방법 |
 |---|---|
